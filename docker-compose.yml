@@ -1,0 +1,20 @@
+services:
+  cuda126:
+    build:
+      context: .
+      dockerfile: docker/cuda12.Dockerfile
+    image: uv-torch:cu126
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+    command: ["/app/docker/common.sh"]
+
+  cuda118:
+    build:
+      context: .
+      dockerfile: docker/cuda11.Dockerfile
+    image: uv-torch:cu118
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+    command: ["/app/docker/common.sh"]
